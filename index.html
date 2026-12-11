@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superman барбершоп — запись онлайн</title>
+<meta name="claude:search" content="Сайт барбершопа с онлайн-записью. Посетитель выбирает услугу, день и время, вводит имя и телефон и отправляет запись мастеру в WhatsApp. Тёмный сайт в стиле барбершопа с красным акцентом, фотографией мастера, прайсом и контактами. Похоже на лендинг парикмахерской или страницу бронирования.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#121214);--ink:light-dark(#141416,#f2f0ec);--card:light-dark(#fff,#1c1c20);--line:light-dark(#dcd8d2,#2e2e34);--mute:light-dark(#5d5a56,#a7a39d);--red:#d42a32;--dark:#141416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,6vw,46px);margin-bottom:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{padding:56px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--dark);color:#f2f0ec}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-family:Oswald,sans-serif;font-size:22px;letter-spacing:.5px;text-decoration:none}
+.logo b{color:var(--red)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:#c9c5bf;font-weight:600;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(40px,8vw,64px)}
+.hero h1 span{display:block;color:#c9c5bf;font-size:.5em;font-weight:500;margin-top:10px}
+.hero p{color:#c9c5bf;max-width:520px;font-size:17px}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
+.facts{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.facts div{font-size:14px;color:#a7a39d}
+.facts strong{display:block;font-family:Oswald,sans-serif;font-size:28px;color:#fff;font-weight:500}
+.art img{width:100%;height:auto;max-height:520px;object-fit:cover;object-position:top;display:block;border-radius:14px;border-bottom:6px solid var(--red)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{order:-1;max-width:340px;margin:0 auto}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#book">SUPERMAN <b>БАРБЕРШОП</b></a>
+   <div class="links"><a href="#prices">Цены</a><a href="#book">Запись</a><a href="#contacts">Контакты</a></div>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Мужские стрижки и борода<span>Superman барбершоп · мастер Батырбек</span></h1>
+    <p>Взрослые, детские и удлинённые стрижки. Выберите услугу и удобное время — запись придёт мастеру в WhatsApp.</p>
+    <a class="cta" href="#book">Записаться</a>
+    <div class="facts"><div><strong>от 2 500 ₸</strong>стрижка</div><div><strong>10:00–20:00</strong>часы работы</div></div>
+   </div>
+   <div class="art"><img src="batyrbek.jpg" alt="Барбер Батырбек с машинкой для стрижки" width="590" height="734"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.svc{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.svc h3{font-size:20px;font-weight:500}
+.svc p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.svc .p{font-family:Oswald,sans-serif;font-size:22px;white-space:nowrap}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<section id="prices">
+ <div class="wrap">
+  <h2>Услуги и цены</h2>
+  <div class="price" id="priceList"></div>
+ </div>
+</section>
+
+<style>
+#book{background:var(--dark);color:#f2f0ec}
+.steps{display:grid;gap:26px;max-width:760px}
+.step h3{font-size:20px;font-weight:500;margin-bottom:12px;color:#c9c5bf}
+.step h3 b{color:var(--red);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #3a3a42;background:#1c1c20;color:#f2f0ec;cursor:pointer;font-weight:600;text-align:left}
+.chip small{display:block;font-weight:400;color:#a7a39d;font-size:13px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chip[aria-pressed=true] small{color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+label{font-size:14px;color:#a7a39d;display:grid;gap:6px}
+input{min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #3a3a42;background:#1c1c20;color:#f2f0ec;font-size:16px}
+.sum{padding:18px;border-radius:12px;background:#1c1c20;border:1px solid #3a3a42}
+.sum p{margin:0 0 12px}
+.err{color:#ff8a8f;font-size:14px;min-height:20px;margin:8px 0 0}
+.wa{background:#1faa53}
+</style>
+<section id="book">
+ <div class="wrap">
+  <h2>Онлайн-запись</h2>
+  <form class="steps" id="form" novalidate>
+   <div class="step"><h3><b>1</b>Услуга</h3><div class="chips" id="svcChips"></div></div>
+   <div class="step"><h3><b>2</b>День</h3><div class="chips" id="dayChips"></div></div>
+   <div class="step"><h3><b>3</b>Время</h3><div class="chips" id="timeChips"></div></div>
+   <div class="step"><h3><b>4</b>Ваши данные</h3>
+    <div class="fields">
+     <label>Имя<input id="name" autocomplete="given-name" placeholder="Например, Данияр"></label>
+     <label>Телефон<input id="phone" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+    </div>
+   </div>
+   <div class="sum">
+    <p id="summary">Выберите услугу, день и время.</p>
+    <button class="cta wa" type="submit">Отправить запись в WhatsApp</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note" id="waText" style="color:#a7a39d"></p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<style>
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.foot h3{font-size:18px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.foot p{margin:0;font-size:17px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mute);font-size:14px}
+</style>
+<section id="contacts">
+ <div class="wrap">
+  <h2>Контакты</h2>
+  <div class="foot">
+   <div><h3>Адрес</h3><p>ул. Алии Молдагуловой, 3</p></div>
+   <div><h3>WhatsApp</h3><p id="waNum"></p></div>
+   <div><h3>Часы работы</h3><p>10:00–20:00</p></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">© Superman барбершоп · мастер Батырбек</div></footer>
+
+<script>
+{
+const WA='77759085011';
+const services=[
+ {n:'Взрослая стрижка',p:3000},
+ {n:'Детская стрижка',p:2500},
+ {n:'Удлинённая стрижка',p:4000}
+];
+const times=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ru-RU')+' ₸';
+const st={s:null,d:null,t:null};
+
+$('priceList').innerHTML=services.map(s=>`<div class="svc"><div><h3>${s.n}</h3></div><div class="p">${fmt(s.p)}</div></div>`).join('');
+$('waNum').textContent='+'+WA.replace(/(\d)(\d{3})(\d{3})(\d{2})(\d{2})/,'$1 $2 $3 $4 $5');
+
+const days=[];const now=new Date();
+for(let i=0;days.length<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(d)}
+const dayLabel=(d,i)=>{const w=d.toLocaleDateString('ru-RU',{weekday:'short'});const dm=d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});return {top:i===0&&d.getDate()===now.getDate()?'Сегодня':w,sub:dm}};
+
+$('svcChips').innerHTML=services.map((s,i)=>`<button type="button" class="chip" data-s="${i}" aria-pressed="false">${s.n}<small>${fmt(s.p)}</small></button>`).join('');
+$('dayChips').innerHTML=days.map((d,i)=>{const l=dayLabel(d,i);return `<button type="button" class="chip" data-d="${i}" aria-pressed="false">${l.top}<small>${l.sub}</small></button>`}).join('');
+
+function drawTimes(){
+ const d=st.d!==null?days[st.d]:null;
+ const isToday=d&&d.toDateString()===now.toDateString();
+ $('timeChips').innerHTML=times.map(t=>{const past=isToday&&+t.slice(0,2)<=now.getHours();return `<button type="button" class="chip" data-t="${t}" aria-pressed="${st.t===t}" ${past?'disabled':''}>${t}</button>`}).join('');
+}
+function press(box,attr,val){for(const b of box.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+function summary(){
+ const s=st.s!==null?services[st.s]:null,d=st.d!==null?days[st.d]:null;
+ if(!s||!d||!st.t){$('summary').textContent='Выберите услугу, день и время.';return}
+ $('summary').textContent=`${s.n} — ${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}, ${st.t}. Стоимость ${fmt(s.p)}.`;
+}
+$('svcChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.s=+b.dataset.s;press($('svcChips'),'s',st.s);summary()});
+$('dayChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.d=+b.dataset.d;st.t=null;press($('dayChips'),'d',st.d);drawTimes();summary()});
+$('timeChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;st.t=b.dataset.t;press($('timeChips'),'t',st.t);summary()});
+drawTimes();
+
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),phone=$('phone').value.trim();
+ let miss=[];
+ if(st.s===null)miss.push('услугу');if(st.d===null)miss.push('день');if(!st.t)miss.push('время');
+ if(!name)miss.push('имя');if(phone.replace(/\D/g,'').length<10)miss.push('телефон');
+ if(miss.length){$('err').textContent='Укажите: '+miss.join(', ')+'.';return}
+ $('err').textContent='';
+ const s=services[st.s],d=days[st.d];
+ const msg=`Здравствуйте! Хочу записаться.\nУслуга: ${s.n} (${fmt(s.p)})\nДата: ${d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}\nВремя: ${st.t}\nИмя: ${name}\nТелефон: ${phone}`;
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ $('waText').textContent='Если WhatsApp не открылся, напишите мастеру на номер +'+WA+' такой текст: '+msg.replace(/\n/g,' · ');
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+});
+}
+</script>
+</body>
+</html>
